@@ -1,0 +1,22 @@
+/* Split-flap cells. Each page sets --cw (cell width) and the colours on a parent. */
+.ln{display:inline-flex;flex:none}
+.fl{
+  --ch:calc(var(--cw,28px)*1.48);
+  position:relative;display:inline-block;flex:none;
+  width:var(--cw,28px);height:var(--ch);
+  margin-inline-end:calc(var(--cw,28px)*.1);
+  perspective:calc(var(--ch)*5);
+  font-family:var(--ffont,sans-serif);font-weight:var(--fweight,600);
+  font-size:calc(var(--ch)*.72);line-height:var(--ch);text-align:center;
+  color:var(--fink,#f2f0e8);
+  border-radius:var(--fr,2px);
+  box-shadow:0 1px 0 var(--fedge,rgba(0,0,0,.55));
+}
+.fl>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--fbg,#18191b)}
+.fl>.u,.fl>.fu{top:0;border-radius:var(--fr,2px) var(--fr,2px) 0 0;transform-origin:50% 100%;background:var(--fbgt,var(--fbg,#1d1e21))}
+.fl>.d,.fl>.fd{bottom:0;border-radius:0 0 var(--fr,2px) var(--fr,2px);transform-origin:50% 0}
+.fl>span>b{display:block;height:var(--ch);font-weight:inherit;white-space:pre}
+.fl>.d>b,.fl>.fd>b{margin-top:calc(var(--ch)/-2)}
+.fl>.fu{z-index:2;backface-visibility:hidden}
+.fl>.fd{z-index:2;transform:rotateX(90deg);backface-visibility:hidden}
+.fl::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--fsplit,rgba(0,0,0,.7));z-index:3}
